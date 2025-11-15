@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+   
+  <head>
+       
+    <meta charset="utf-8" />
+       
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+       
+    <title>Kasir Dimsum Viral - Final (Shift & Karyawan)</title>
+       
+    <script src="https://cdn.tailwindcss.com"></script>
+     
+  </head>
+   
+  <body class="bg-gray-100 min-h-screen p-6">
+       
+    <div
+      class="max-w-3xl mx-auto bg-white shadow-lg rounded-2xl overflow-hidden"
+    >
+           
+      <img
+        src="WhatsApp Image 2025-11-09 at 21.06.06.jpeg"
+        alt="Dimsum Viral & Es Teh S.O.L.O"
+        class="w-full h-64 object-cover"
+      />
+
+           
+      <div class="p-6">
+               
+        <h1 class="text-3xl font-bold text-center mb-4">
+                    💰 Kasir Dimsum Viral & Es Teh S.O.L.O 💰        
+        </h1>
+
+               
+        <div
+          class="flex justify-center items-center gap-4 mb-6 p-2 bg-yellow-50 rounded-lg"
+        >
+                   
+          <label for="pilihShift" class="font-bold text-gray-700"
+            >Shift Aktif:</label
+          >
+                   
+          <select
+            id="pilihShift"
+            class="border p-2 rounded-lg bg-white shadow-sm focus:ring-red-500 focus:border-red-500"
+          >
+                       
+            <option value="Shift 1 (Marcel)">Shift 1 (Marcel)</option>
+                       
+            <option value="Shift 1 (Putra)">Shift 1 (Putra)</option>
+                       
+            <option value="Shift 2 (Marcel)">Shift 2 (Marcel)</option>
+                       
+            <option value="Shift 2 (Putra)">Shift 2 (Putra)</option>
+                     
+          </select>
+                 
+        </div>
+
+               
+        <div class="flex justify-center gap-4 mb-6" id="navMenu">
+                   
+          <button
+            onclick="tampilkanMenu('Makanan')"
+            class="px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 active:bg-red-700"
+          >
+                        Makanan          
+          </button>
+                   
+          <button
+            onclick="tampilkanMenu('Minuman')"
+            class="px-4 py-2 bg-blue-500 text-white rounded-xl hover:bg-blue-600 active:bg-blue-700"
+          >
+                        Minuman          
+          </button>
+                   
+          <button
+            onclick="tampilkanHistori()"
+            class="px-4 py-2 bg-gray-700 text-white rounded-xl hover:bg-gray-800 active:bg-gray-900"
+          >
+                        Histori          
+          </button>
+                 
+        </div>
+
+               
+        <div id="kontenKasir">
+                   
+          <div id="daftarMenu" class="grid grid-cols-2 gap-4 mb-6"></div>
+
+                   
+          <div class="mb-4">
+                       
+            <p class="text-lg font-semibold">
+                            Total Bayar: Rp <span id="totalBayar">0</span>      
+                   
+            </p>
+                     
+          </div>
+
+                   
+          <div class="flex gap-3 items-center mb-4">
+                        <label class="font-semibold">Uang Dibayar:</label>      
+                 
+            <input
+              type="number"
+              id="uangDibayar"
+              class="border p-2 rounded w-full"
+              placeholder="Masukkan jumlah uang"
+            />
+                       
+            <button
+              onclick="prosesPembayaran()"
+              class="px-4 py-2 bg-green-500 text-white rounded-xl hover:bg-green-600"
+            >
+                            Hitung & Selesai            
+            </button>
+                     
+          </div>
+
+                   
+          <p class="text-lg font-semibold mb-4">
+                        Uang Kembali: Rp <span id="uangKembali">0</span>        
+             
+          </p>
+
+                   
+          <div class="bg-gray-100 p-4 rounded-xl mb-4">
+                       
+            <h2 class="text-xl font-bold mb-2">
+                            🧾 Struk Pembelian Dimsum Viral & Es Teh S.O.L.O    
+                     
+            </h2>
+                       
+            <pre id="struk" class="text-sm whitespace-pre-wrap"></pre>
+                       
+            <div class="flex gap-2 mt-3">
+                           
+              <button
+                onclick="cetakStruk()"
+                class="px-3 py-1 bg-indigo-600 text-white rounded hover:bg-indigo-700"
+              >
+                                Cetak Struk              
+              </button>
+                           
+              <button
+                onclick="resetPesanan()"
+                class="px-3 py-1 bg-gray-400 text-white rounded hover:bg-gray-500"
+              >
+                                Reset Transaksi              
+              </button>
+                         
+            </div>
+                     
+          </div>
+                 
+        </div>
+
+               
+        <div id="kontenHistori" class="hidden"></div>
+             
+      </div>
+         
+    </div>
+
+       
+    <script>
+      // --- Data & Variabel Global ---
+      const menuList = [
+        { nama: "Dimsum kukus isi 4", harga: 12000, kategori: "Makanan" },
+        { nama: "Dimsum kukus isi 6", harga: 20000, kategori: "Makanan" },
+        { nama: "Dimsum mentai isi 4", harga: 20000, kategori: "Makanan" },
+        { nama: "Dimsum mentai isi 12", harga: 65000, kategori: "Makanan" },
+        { nama: "Dimsum mentai move on", harga: 95000, kategori: "Makanan" },
+        { nama: "Dimsum mentai uforia", harga: 90000, kategori: "Makanan" },
+        { nama: "Es Teh solo", harga: 3000, kategori: "Minuman" },
+        { nama: "Teh kampul", harga: 5000, kategori: "Minuman" },
+        { nama: "Lemon tea", harga: 5000, kategori: "Minuman" },
+        { nama: "Lyche tea", harga: 5000, kategori: "Minuman" },
+        { nama: "Teh susu", harga: 7000, kategori: "Minuman" },
+        { nama: "Coklat", harga: 9000, kategori: "Minuman" },
+        { nama: "Air Mineral", harga: 5000, kategori: "Minuman" },
+      ];
+
+      let pesanan = [];
+      let total = 0;
+      let waktuTransaksi = null;
+      let uangBayar = 0;
+      let kembalian = 0; // --- FUNGSI UTILITY ---
+
+      const formatRupiah = (angka) => `Rp ${angka.toLocaleString("id-ID")}`;
+
+      function formatWaktuIndonesia(dateStr) {
+        const dateObj = new Date(dateStr);
+        if (!dateObj || isNaN(dateObj)) return "";
+        const hari = dateObj.toLocaleDateString("id-ID", { weekday: "short" });
+        const tanggal = dateObj.toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
+        const waktu = dateObj.toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        return `${hari}, ${tanggal} ${waktu}`;
+      } // --- FUNGSI HISTORI (Local Storage) ---
+
+      function getHistori() {
+        const history = localStorage.getItem("transaksiHistori");
+        return history ? JSON.parse(history) : [];
+      }
+
+      function saveHistori(transaksi) {
+        const history = getHistori();
+        history.unshift(transaksi);
+        localStorage.setItem("transaksiHistori", JSON.stringify(history));
+      } // --- FUNGSI KASIR UTAMA ---
+
+      function tampilkanKonten(mode) {
+        const kontenKasir = document.getElementById("kontenKasir");
+        const kontenHistori = document.getElementById("kontenHistori");
+        if (mode === "kasir") {
+          kontenKasir.classList.remove("hidden");
+          kontenHistori.classList.add("hidden");
+        } else if (mode === "histori") {
+          kontenKasir.classList.add("hidden");
+          kontenHistori.classList.remove("hidden");
+        }
+      }
+
+      function tampilkanMenu(kategori) {
+        tampilkanKonten("kasir");
+        const daftarMenu = document.getElementById("daftarMenu");
+        daftarMenu.innerHTML = "";
+        const filter = menuList.filter((item) => item.kategori === kategori);
+        filter.forEach((item) => {
+          const safeId = "qty_" + item.nama.replace(/[^a-z0-9]/gi, "_");
+          const div = document.createElement("div");
+          div.className = "p-3 border rounded-xl flex flex-col items-center";
+          div.innerHTML = `
+            <p class="font-semibold mb-1">${item.nama}</p>
+            <p class="text-sm mb-2">${formatRupiah(item.harga)}</p>
+            <input type="number" id="${safeId}" min="1" value="1" placeholder="Jumlah" class="border rounded p-1 w-20 mb-2 text-center">
+            <button class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600" onclick="tambahPesanan('${
+            item.nama
+          }')">Tambah</button>
+          `;
+          daftarMenu.appendChild(div);
+        });
+      }
+
+      function tambahPesanan(nama) {
+        const item = menuList.find((i) => i.nama === nama);
+        const safeId = "qty_" + nama.replace(/[^a-z0-9]/gi, "_");
+        const qtyInput = document.getElementById(safeId);
+        const jumlah = parseInt(qtyInput.value);
+        if (!jumlah || jumlah <= 0) {
+          alert("Masukkan jumlah yang valid!");
+          return;
+        }
+
+        const existing = pesanan.find((p) => p.nama === nama);
+        if (existing) {
+          existing.jumlah += jumlah;
+        } else {
+          pesanan.push({ nama: item.nama, harga: item.harga, jumlah: jumlah });
+        }
+
+        total += item.harga * jumlah;
+        updateUI();
+        qtyInput.value = "1";
+      }
+
+      function updateUI() {
+        document.getElementById("totalBayar").textContent =
+          total.toLocaleString("id-ID");
+        updateStruk(false);
+      }
+
+      function prosesPembayaran() {
+        uangBayar = parseInt(document.getElementById("uangDibayar").value) || 0;
+
+        const shiftElement = document.getElementById("pilihShift");
+        const shiftAktif =
+          shiftElement.options[shiftElement.selectedIndex].value;
+
+        if (pesanan.length === 0) {
+          alert("Belum ada pesanan!");
+          return;
+        }
+        if (uangBayar < total) {
+          const confirmShort = confirm(
+            `Uang dibayar ${formatRupiah(uangBayar)} kurang ${formatRupiah(
+              total - uangBayar
+            )} dari total. Tetap lanjutkan?`
+          );
+          if (!confirmShort) return;
+        }
+
+        kembalian = uangBayar - total;
+        waktuTransaksi = new Date();
+
+        const newTransaction = {
+          id: Date.now(),
+          waktu: waktuTransaksi.toISOString(),
+          shift: shiftAktif,
+          total: total,
+          uangBayar: uangBayar,
+          kembalian: kembalian,
+          pesanan: pesanan,
+        };
+        saveHistori(newTransaction);
+
+        updateStruk(true);
+        document.getElementById("uangKembali").textContent =
+          kembalian > 0 ? kembalian.toLocaleString("id-ID") : 0;
+      }
+
+      function updateStruk(includeTime) {
+        let str = "";
+        const shiftElement = document.getElementById("pilihShift");
+        const shiftAktif =
+          shiftElement.options[shiftElement.selectedIndex].value;
+
+        if (includeTime && waktuTransaksi) {
+          str += `Tanggal : ${formatWaktuIndonesia(waktuTransaksi)}\n`;
+          str += `Shift : ${shiftAktif}\n`;
+          str += "-------------------------------\n";
+        } else {
+          const now = new Date();
+          str += `Tanggal : ${formatWaktuIndonesia(now)}\n`;
+          str += `Shift : ${shiftAktif} (Persiapan)\n`;
+          str += "-------------------------------\n";
+        }
+
+        pesanan.forEach((it, idx) => {
+          const subtotal = it.harga * it.jumlah;
+          str += `${idx + 1}. ${it.nama} (x${it.jumlah}) = ${formatRupiah(
+            subtotal
+          )}\n`;
+        });
+
+        str += "-------------------------------\n";
+        str += `Total: ${formatRupiah(total)}\n`;
+
+        if (includeTime) {
+          str += `Uang Bayar: ${formatRupiah(uangBayar)}\n`;
+          const kemb = uangBayar - total;
+          str += `Kembalian: ${kemb > 0 ? formatRupiah(kemb) : "Rp 0"}\n`;
+          str += "-------------------------------\n";
+          str += "Terima kasih telah berbelanja!\n";
+        } else {
+          str += "\n(Transaksi belum selesai)\n";
+        }
+
+        document.getElementById("struk").textContent = str;
+      }
+
+      function resetPesanan() {
+        if (!confirm("Reset transaksi? Semua pesanan saat ini akan dihapus."))
+          return;
+        pesanan = [];
+        total = 0;
+        waktuTransaksi = null;
+        uangBayar = 0;
+        kembalian = 0;
+        document.getElementById("uangDibayar").value = "";
+        document.getElementById("uangKembali").textContent = "0";
+        document.getElementById("totalBayar").textContent = "0";
+        document.getElementById("struk").textContent = "";
+        tampilkanMenu("Makanan");
+      }
+
+      function cetakStruk() {
+        const printWindow = window.open("", "_blank");
+        const style = `
+      <style>
+        body { font-family: Arial, sans-serif; padding:20px; }
+        pre { white-space: pre-wrap; font-size: 14px; }
+      </style>`;
+        const content = `<h3>Struk Pembelian Dimsum Viral & Es Teh S.O.L.O</h3><pre>${
+          document.getElementById("struk").textContent
+        }</pre>`;
+        printWindow.document.write(style + content);
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+      } // --- FUNGSI HISTORI & FILTER SHIFT (SUDAH TERMASUK TOTAL SHIFT) ---
+
+      function tampilkanHistori(filterShift = "Semua") {
+        tampilkanKonten("histori");
+        const kontenHistori = document.getElementById("kontenHistori");
+        const dataHistori = getHistori(); // 1. Perhitungan Total dan Jumlah Transaksi
+
+        const shift1Data = dataHistori.filter((t) =>
+          t.shift.startsWith("Shift 1")
+        );
+        const shift2Data = dataHistori.filter((t) =>
+          t.shift.startsWith("Shift 2")
+        );
+        const totalShift1 = shift1Data.reduce((sum, t) => sum + t.total, 0);
+        const totalShift2 = shift2Data.reduce((sum, t) => sum + t.total, 0);
+        const countSemua = dataHistori.length;
+        const countShift1 = shift1Data.length;
+        const countShift2 = shift2Data.length;
+
+        let filteredData = dataHistori;
+        let totalYangDitampilkan = totalShift1 + totalShift2; // totalSemua
+        let labelTotal = "Total Semua Transaksi";
+        if (filterShift === "Shift 1") {
+          filteredData = shift1Data;
+          totalYangDitampilkan = totalShift1;
+          labelTotal = "Total Shift 1";
+        } else if (filterShift === "Shift 2") {
+          filteredData = shift2Data;
+          totalYangDitampilkan = totalShift2;
+          labelTotal = "Total Shift 2";
+        } // 2. Header dan Tombol Filter
+        let html = `
+          <h2 class="text-2xl font-bold mb-4 text-gray-800">Riwayat Transaksi</h2>
+          <div class="flex gap-2 mb-4">
+            <button onclick="tampilkanHistori('Semua')" class="px-4 py-2 text-sm rounded-lg ${
+          filterShift === "Semua"
+            ? "bg-indigo-600 text-white"
+            : "bg-gray-200 text-gray-800 hover:bg-gray-300"
+        }">Semua (${countSemua})</button>
+            <button onclick="tampilkanHistori('Shift 1')" class="px-4 py-2 text-sm rounded-lg ${
+          filterShift === "Shift 1"
+            ? "bg-indigo-600 text-white"
+            : "bg-gray-200 text-gray-800 hover:bg-gray-300"
+        }">Shift 1 (${countShift1})</button>
+            <button onclick="tampilkanHistori('Shift 2')" class="px-4 py-2 text-sm rounded-lg ${
+          filterShift === "Shift 2"
+            ? "bg-indigo-600 text-white"
+            : "bg-gray-200 text-gray-800 hover:bg-gray-300"
+        }">Shift 2 (${countShift2})</button>
+          </div>
+          
+                    <div class="p-4 bg-green-100 border-l-4 border-green-500 text-green-800 mb-6 rounded-lg shadow-sm">
+              <p class="text-xl font-bold">${labelTotal}: 
+                  <span class="text-green-700">${formatRupiah(
+          totalYangDitampilkan
+        )}</span>
+              </p>
+              <p class="text-sm mt-1">Total Pendapatan Shift 1: ${formatRupiah(
+          totalShift1
+        )}</p>
+              <p class="text-sm">Total Pendapatan Shift 2: ${formatRupiah(
+          totalShift2
+        )}</p>
+          </div>
+          
+        `;
+
+        if (filteredData.length === 0) {
+          html += `<p class="text-center text-gray-500 mt-8 p-4 border rounded-xl">Tidak ada data transaksi untuk ${filterShift}.</p>`;
+        } else {
+          // Tabel Histori
+          html += `
+            <div class="overflow-x-auto shadow-md rounded-lg">
+              <table class="min-w-full bg-white">
+                <thead>
+                  <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                    <th class="py-3 px-6 text-left">Waktu</th>
+                    <th class="py-3 px-6 text-left">Shift/Karyawan</th>
+                    <th class="py-3 px-6 text-right">Total</th>
+                    <th class="py-3 px-6 text-center">Detail</th>
+                  </tr>
+                </thead>
+                <tbody class="text-gray-600 text-sm font-light">
+          `;
+
+          filteredData.forEach((transaksi) => {
+            html += `
+              <tr class="border-b border-gray-200 hover:bg-gray-50">
+                <td class="py-3 px-6 text-left whitespace-nowrap">${formatWaktuIndonesia(
+              transaksi.waktu
+            )}</td>
+                <td class="py-3 px-6 text-left font-bold">${
+              transaksi.shift
+            }</td>
+                <td class="py-3 px-6 text-right font-semibold">${formatRupiah(
+              transaksi.total
+            )}</td>
+                <td class="py-3 px-6 text-center">
+                  <button onclick="tampilkanDetailHistori(${
+              transaksi.id
+            })" class="text-blue-500 hover:text-blue-700 font-medium">Lihat</button>
+                </td>
+              </tr>
+            `;
+          });
+
+          html += `
+                </tbody>
+              </table>
+            </div>
+          `; // Tombol Reset Histori
+
+          html += `
+            <div class="mt-6 text-center">
+              <button onclick="resetHistori()" class="px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600">Reset Semua Data Histori</button>
+            </div>
+          `;
+        }
+
+        kontenHistori.innerHTML = html;
+      }
+
+      function tampilkanDetailHistori(id) {
+        const dataHistori = getHistori();
+        const transaksi = dataHistori.find((t) => t.id === id);
+
+        if (!transaksi) {
+          alert("Detail transaksi tidak ditemukan.");
+          return;
+        }
+
+        let detailStruk = `Tanggal: ${formatWaktuIndonesia(transaksi.waktu)}\n`;
+        detailStruk += `Shift/Karyawan: ${transaksi.shift}\n`;
+        detailStruk += "-------------------------------\n";
+        transaksi.pesanan.forEach((item, idx) => {
+          const subtotal = item.harga * item.jumlah;
+          detailStruk += `${idx + 1}. ${item.nama} (x${
+            item.jumlah
+          }) = ${formatRupiah(subtotal)}\n`;
+        });
+        detailStruk += "-------------------------------\n";
+        detailStruk += `Total: ${formatRupiah(transaksi.total)}\n`;
+        detailStruk += `Uang Bayar: ${formatRupiah(transaksi.uangBayar)}\n`;
+        const kemb = transaksi.kembalian;
+        detailStruk += `Kembalian: ${kemb > 0 ? formatRupiah(kemb) : "Rp 0"}\n`;
+        detailStruk += "-------------------------------\n";
+        detailStruk += "Terima kasih telah berbelanja!\n";
+
+        alert("Detail Transaksi:\n\n" + detailStruk);
+      }
+
+      function resetHistori() {
+        if (
+          confirm(
+            "PERINGATAN! Anda yakin ingin menghapus SEMUA data Histori Transaksi? Tindakan ini tidak dapat dibatalkan."
+          )
+        ) {
+          localStorage.removeItem("transaksiHistori");
+          alert("Semua data histori transaksi telah dihapus.");
+          tampilkanHistori("Semua");
+        }
+      } // --- INISIALISASI ---
+
+      tampilkanMenu("Makanan");
+    </script>
+     
+  </body>
+</html>
